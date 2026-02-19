@@ -1,0 +1,101 @@
+// Define a qué paquete pertenece esta clase (organización del proyecto en Java).
+package programacionoo; 
+// Clase "alumno": representa un objeto Alumno con sus datos básicos (modelo/entidad).
+public class alumno { 
+
+    // =========================
+    // ATRIBUTOS (propiedades)
+    // =========================
+    // Nombre del alumno.
+    String nombre; 
+    // Apellido del alumno.
+    String apellido; 
+    // Edad del alumno.
+    int edad; 
+    // Sexo del alumno (por ejemplo: 'm' para masculino, 'f' para femenino).
+    char sexo;     
+
+    // =========================
+    // CONSTRUCTORES
+    // =========================
+
+    // Constructor SIN parámetros 
+    // Su propósito es crear un alumno con valores predefinidos.
+    public alumno() { 
+        // "this" hace referencia al objeto actual.
+        this.nombre = "Erick"; 
+        this.apellido = "Cristobal"; 
+        this.edad = 20; 
+        this.sexo = 'm'; 
+    } 
+
+    // Constructor CON parámetros 
+    // Su propósito es permitir crear un alumno asignando datos desde fuera (más flexible).
+    public alumno(String nombre, String apellido, int edad, char sexo) { 
+        // Asignación de los valores recibidos a los atributos del objeto.
+        this.nombre = nombre; 
+        this.apellido = apellido; 
+        this.edad = edad; 
+        this.sexo = sexo; 
+    } 
+
+    // =========================
+    // MÉTODOS ACCESORES (GETTERS)
+    // =========================
+    // Devuelve el nombre del alumno.
+    public String getnombre() { 
+        return nombre; 
+    } 
+
+    // Devuelve el apellido del alumno.
+    public String getapellido() { 
+        return apellido; 
+    } 
+
+    // Devuelve la edad del alumno.
+    public int getedad() { 
+        return edad; 
+    } 
+
+    // Devuelve el sexo del alumno.
+    public char getsexo() { 
+        return sexo; 
+    } 
+
+    // =========================
+    // MÉTODO DE IMPRESIÓN / SALIDA
+    // =========================
+    // Este método muestra en consola toda la información del alumno.
+    // Además valida el atributo "sexo" para mostrar un mensaje según el valor.
+    public void imprimir() { 
+        // Imprime un encabezado para delimitar la salida.
+        System.out.print("********IMPRESION*****"); 
+
+        // Imprime nombre usando el getter (buena práctica: acceder mediante métodos).
+        System.out.print("su nombre es:" + this.getnombre()); 
+
+        // Imprime apellido.
+        System.out.print("su apellido es:" + this.getapellido()); 
+
+        // Imprime edad.
+        System.out.print("su edad es:" + this.getedad()); 
+
+        // Imprime sexo (carácter).
+        System.out.print("su sexo es:" + this.getsexo()); 
+
+        // Condicional para interpretar el valor del sexo:
+        // - Si es 'm', indica masculino
+        // - Si es 'f', indica femenino
+        // - Si es otro valor, lo marca como no válido
+        if (this.getsexo() == 'm') { 
+            System.out.print("su sexo es masculino"); 
+        } else if (this.getsexo() == 'f') { 
+            System.out.print("Su sexo es femenino"); 
+        } else { 
+            System.out.print("No valido"); 
+        } 
+
+        // Imprime un cierre para delimitar la salida.
+        System.out.print("**************"); 
+    } 
+}
